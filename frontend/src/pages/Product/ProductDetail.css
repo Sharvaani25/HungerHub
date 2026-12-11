@@ -1,0 +1,56 @@
+.product-detail{
+	--card-bg: var(--card-bg, #fff);
+	--muted: #6b6b6b;
+	padding: 24px;
+	color: #222;
+}
+
+.product-detail a { color: inherit }
+
+.product-detail .pd-top{ margin-bottom: 12px }
+
+.product-detail .pd-main{
+	display: grid;
+	grid-template-columns: 340px 1fr;
+	gap: 24px;
+	align-items: start;
+}
+
+.pd-left{ display:flex; flex-direction:column; gap:12px }
+.pd-left .pd-image{ width:100%; border-radius:12px; overflow:hidden; background:#f7f7f7 }
+.pd-left .pd-image img{ width:100%; height:100%; object-fit:cover; display:block }
+
+.pd-info{ background:var(--card-bg); padding:16px; border-radius:12px; border:1px solid rgba(0,0,0,0.04) }
+.pd-info h2{ margin:0 0 8px 0 }
+.pd-info p{ margin:0 0 10px 0; color:var(--muted) }
+.pd-info .price{ font-size:20px; font-weight:800; color:var(--brand-color) }
+
+.vendor-card{ margin-top:14px; padding:12px; border-radius:10px; background:linear-gradient(90deg,var(--card-bg), #fff); border:1px solid rgba(0,0,0,0.04) }
+.vendor-card h4{ margin:0 0 6px 0 }
+.vendor-card .vendor-name{ font-weight:700 }
+.vendor-card .vendor-actions{ margin-top:10px; display:flex; gap:10px }
+.btn{ display:inline-block; padding:8px 12px; border-radius:8px; text-decoration:none }
+.btn-primary{ background:var(--brand-color); color:#fff }
+.btn-outline{ background:transparent; border:1px solid rgba(0,0,0,0.08); color:var(--muted) }
+
+.related-section{ margin-top:18px }
+.related-grid{ margin-top:8px; display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px }
+.related-card{ border:1px solid rgba(0,0,0,0.04); padding:8px; border-radius:10px; background:var(--card-bg) }
+.related-card img{ width:100%; height:90px; object-fit:cover; border-radius:8px }
+.related-card .rname{ font-weight:600; margin-top:8px }
+.related-card .rprice{ color:var(--muted) }
+
+.reviews-section{ margin-top:20px }
+.reviews-grid{ display:grid; grid-template-columns: 1fr 360px; gap:16px; align-items:start }
+
+/* Responsive */
+@media (max-width:980px){
+	.product-detail .pd-main{ grid-template-columns: 1fr; }
+	.reviews-grid{ grid-template-columns: 1fr }
+}
+
+@media (max-width:480px){
+	.pd-left{ order:0 }
+	.pd-info{ padding:12px }
+	.pd-left .pd-image img{ height: 220px }
+}

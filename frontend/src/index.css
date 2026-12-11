@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body, html {
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+:root {
+  /* Primary brand (Zomato-like warm red/orange) */
+  --brand-color: #ff3f3f; /* primary warm red */
+  --brand-gradient-start: #ff7b6b; /* lighter coral */
+  --brand-gradient-end: #ff3f3f; /* primary */
+  /* Accent palette */
+  --accent-1: #ff7b6b; /* warm coral */
+  --accent-2: #ffb05a; /* orange */
+  --accent-3: #ffd166; /* yellow */
+  --accent-4: #7bd389; /* green */
+  --accent-5: #4da6ff; /* sky blue */
+  --accent-6: #9b5cff; /* purple */
+  --bg-soft: #fffaf8;
+  --card-bg: #ffffff;
+  --muted: #6b6b6b;
+  --warn: #b45f06;
+  /* subtle tints derived from brand for faint backgrounds/borders */
+  --brand-tint-1: rgba(138,143,152,0.06);
+  --brand-tint-2: rgba(138,143,152,0.12);
+  --danger: #e53935;
+  --star-color: #ffb400;
+  /* neutral background overrides */
+  --bg-soft: #f6f7f9;
+  --page-bg-top: #f8f9fb;
+  --page-bg-bottom: #f3f4f6;
+  --card-border: #e6e9ee;
+}
+
+/* page background: neutral soft gradient with subtle radial accents */
+body {
+  background: linear-gradient(180deg, var(--page-bg-top) 0%, var(--page-bg-bottom) 100%);
+  background-image: radial-gradient(600px 360px at 8% 12%, rgba(130,140,150,0.03), transparent 18%), radial-gradient(420px 260px at 92% 84%, rgba(90,100,110,0.02), transparent 16%);
+  background-attachment: fixed;
+}
+
+/* Loading & skeleton utilities */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spinner{
+  width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);border-top-color:rgba(255,255,255,0.9);animation:spin 800ms linear infinite;display:inline-block;vertical-align:middle}
+.spinner.dark{border:2px solid rgba(0,0,0,0.08);border-top-color:var(--brand-color)}
+
+.skeleton{background:linear-gradient(90deg, rgba(0,0,0,0.04) 25%, rgba(0,0,0,0.03) 37%, rgba(0,0,0,0.04) 63%);background-size:400% 100%;animation:shimmer 1.2s linear infinite;border-radius:6px}
+@keyframes shimmer{0%{background-position:-400% 0}100%{background-position:400% 0}}
+.skeleton.text{height:14px;width:100%;display:block}
+.skeleton.line{height:12px;margin:6px 0;border-radius:4px}
+.skeleton.avatar{width:44px;height:44px;border-radius:8px}
+
+.loading-center{display:flex;align-items:center;gap:8px}
+
+/* Snackbar / auth flash */
+.snackbar-container{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:9999}
+.snackbar{min-width:220px;padding:10px 14px;border-radius:10px;background:#222;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.18);display:flex;gap:8px;align-items:center;opacity:0;transform:translateY(14px) scale(.98);animation:snack-in 300ms forwards}
+.snackbar.success{background:linear-gradient(90deg,var(--brand-color),#ff7b6b)}
+.snackbar.info{background:#333}
+.snackbar.warn{background:#b45f06}
+.snackbar .msg{font-size:14px}
+@keyframes snack-in{to{opacity:1;transform:translateY(0) scale(1)}}
+.snackbar.hide{animation:snack-out 300ms forwards}
+@keyframes snack-out{to{opacity:0;transform:translateY(14px) scale(.98)}}
+
+/* avatar pulse animation on login */
+@keyframes avatar-pulse { 0% { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); } 50% { transform: scale(1.08); box-shadow: 0 6px 18px rgba(0,0,0,0.12);} 100% { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); } }
+.avatar-pulse { animation: avatar-pulse 900ms ease; border-radius:50%; }
+
+/* logout fade overlay (brief) */
+.logout-fade {
+  position: fixed; left:0; top:0; width:100%; height:100%; background: rgba(255,255,255,0.85); display:flex; align-items:center; justify-content:center; z-index:99999; animation: logout-fade 700ms ease;
+}
+@keyframes logout-fade { from { opacity:0 } to { opacity:1 } }
+
+/* Global button utilities */
+.btn,
+button{
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:8px;
+  border:1px solid transparent;
+  /* Default buttons use warm brand gradient and white text */
+  background: linear-gradient(90deg, var(--brand-gradient-start), var(--brand-gradient-end));
+  cursor:pointer;
+  transition:all 150ms ease;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+.btn:disabled, button:disabled{opacity:0.65;cursor:not-allowed}
+
+.btn-sm{padding:6px 10px;font-size:0.92rem;border-radius:6px}
+
+.btn-primary{
+  background: linear-gradient(90deg, var(--brand-gradient-start), var(--brand-gradient-end));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(255,63,63,0.12);
+}
+.btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 20px 44px rgba(255,63,63,0.14) }
+
+.btn-gradient{background:linear-gradient(90deg,var(--accent-5),var(--accent-1));color:#fff;border:none}
+
+.btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--brand-color)}
+.btn-outline:hover{background:rgba(0,0,0,0.02)}
+
+.btn-ghost{background:transparent;border:1px dashed rgba(0,0,0,0.04);color:var(--muted)}
+
+/* small icon buttons */
+.icon-btn{width:36px;height:36px;padding:6px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.app {
+  width: 80%;
+  margin: auto;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (max-width:1050px) {
+  .app {
+    width: 90%;
+  }
+}

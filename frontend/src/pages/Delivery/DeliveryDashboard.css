@@ -1,0 +1,88 @@
+:root{
+	--brand-color: var(--brand-color, #ff4c24); /* HungerHub brand fallback */
+	--muted:#6b6b6b;
+	--card-bg:#fff;
+	--card-border:#eee;
+}
+
+.delivery-dashboard{
+	padding:28px 20px;
+	max-width:1200px;
+	margin:0 auto;
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.dashboard-actions{display:flex;gap:12px;align-items:center;margin-top:8px}
+.section-title{margin-top:18px;margin-bottom:12px;font-size:1.05rem;color:var(--muted);letter-spacing:0.2px}
+
+.page-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.page-header h2{margin:0;font-size:20px}
+.subtle{color:var(--muted);font-size:13px}
+
+.vendor-grid{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.vendor-card{
+	border:1px solid var(--card-border);
+	background:linear-gradient(180deg,#ffffff, #fffaf7);
+	padding:14px;
+	border-radius:10px;
+	min-width:220px;
+	box-shadow:0 6px 18px rgba(20,30,50,0.04);
+	transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.vendor-card:hover{ transform: translateY(-4px); box-shadow:0 14px 40px rgba(20,30,50,0.06) }
+.vendor-card .vendor-avatar{ width:44px; height:44px; border-radius:8px; object-fit:cover; margin-right:8px }
+/* skeleton variant when loading vendor list */
+.vendor-card.skeleton{display:flex;gap:10px;align-items:center}
+.vendor-card.skeleton .skeleton.avatar{width:36px;height:36px}
+.vendor-card.skeleton .skeleton.text{width:120px}
+.vendor-card-header{display:flex;justify-content:space-between;align-items:center}
+.vendor-name{font-weight:600}
+.vendor-owner{font-size:12px;color:var(--muted);margin-top:8px}
+
+.delivery-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}
+.delivery-item{
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	padding:14px;
+	border:1px solid var(--card-border);
+	border-radius:12px;
+	background:linear-gradient(180deg,#fff,#fffdf9);
+	gap:14px;
+	transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.delivery-item:hover{ transform: translateY(-3px); box-shadow:0 12px 30px rgba(20,30,50,0.06) }
+.delivery-item.skeleton{align-items:flex-start}
+.delivery-item.skeleton .left-skel{display:flex;gap:12px;align-items:center}
+.delivery-item.skeleton .skeleton.text{width:180px}
+.delivery-left{display:flex;gap:12px;align-items:center}
+.delivery-left img{width:54px;height:54px;object-fit:contain;border-radius:8px}
+.delivery-left p{margin:2px 0}
+.picked-at{font-size:13px;color:var(--muted)}
+
+.delivery-actions{display:flex;gap:10px;align-items:center}
+
+/* button utilities */
+.btn{border:1px solid transparent;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+.btn:disabled{opacity:0.6;cursor:not-allowed}
+.btn-sm{padding:6px 10px;font-size:0.9rem}
+.btn-primary{background:linear-gradient(90deg,var(--brand-gradient-start, #ff7a42),var(--brand-color));color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(255,100,50,0.12)}
+.btn-outline{background:transparent;border:1px solid var(--card-border);color:var(--muted)}
+
+.badge-pill{background:var(--brand-color);color:#fff;padding:6px 10px;border-radius:999px;font-weight:700}
+
+/* subtle button micro-interactions */
+.btn{transition:transform 120ms ease, box-shadow 120ms ease}
+.btn:active{transform:translateY(1px)}
+
+
+/* responsive tweaks */
+@media (min-width:960px){
+	.delivery-list{grid-template-columns: 1fr 1fr}
+}
+
+@media (max-width:720px){
+	.delivery-item{flex-direction:column;align-items:flex-start}
+	.delivery-actions{width:100%;display:flex;justify-content:space-between;margin-top:8px}
+	.vendor-card{min-width:160px}
+}

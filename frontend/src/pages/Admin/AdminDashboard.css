@@ -1,0 +1,78 @@
+.admin-page {
+    margin: 30px 0 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.admin-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.admin-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+.admin-kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.admin-kpi-card span {
+    font-size: 13px;
+    color: var(--muted);
+}
+.admin-kpi-card strong {
+    font-size: 24px;
+    color: #111827;
+}
+.admin-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 18px;
+}
+.admin-table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.admin-table th, .admin-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--card-border);
+}
+.admin-table select {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+}
+.coupon-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+.coupon-form input, .coupon-form select {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    flex: 1;
+    min-width: 120px;
+}

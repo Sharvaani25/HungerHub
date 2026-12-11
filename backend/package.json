@@ -1,0 +1,39 @@
+{
+  "name": "food-del-backend",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon --require ./node-compat.cjs server.js",
+    "server": "nodemon --require ./node-compat.cjs server.js",
+    "vendor": "nodemon --require ./node-compat.cjs vendorServer.js",
+    "seed:testuser": "node --require ./node-compat.cjs scripts/createTestUser.js",
+    "seed:demo": "node --require ./node-compat.cjs scripts/seedDemo.js",
+    "test:auth": "node --require ./node-compat.cjs tests/auth_protected_endpoints.test.js",
+    "test:node": "node --require ./node-compat.cjs --test tests/auth_protected_endpoints.node.test.js",
+    "test": "jest --runInBand"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "bcrypt": "^5.1.1",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb-memory-server": "^12.0.0",
+    "mongoose": "^8.1.1",
+    "multer": "^1.4.5-lts.1",
+    "nodemon": "^3.0.3",
+    "socket.io": "^4.8.1",
+    "stripe": "^14.17.0",
+    "validator": "^13.11.0"
+  },
+  "devDependencies": {
+    "jest": "^29.6.1",
+    "supertest": "^6.3.3"
+  }
+}

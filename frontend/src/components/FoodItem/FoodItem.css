@@ -1,0 +1,223 @@
+.food-item{
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 12px 36px rgba(39,22,22,0.04);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+    animation: fadeIn 0.6s;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.food-item:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 22px 48px rgba(39,22,22,0.08);
+}
+.food-item-unavailable{
+    opacity: 0.72;
+}
+.food-item-img-container{
+    position: relative;
+}
+.food-item-img-container .add{
+    width: 34px;
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+.food-item-img-container .add:hover{
+    border: 2px solid var(--brand-color);
+}
+.food-item-image{
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+    display: block;
+}
+.fav-heart-btn{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    color: #555;
+    border: 1px solid rgba(0,0,0,0.08);
+    font-size: 16px;
+    line-height: 1;
+    text-shadow: none;
+}
+.fav-heart-btn.active{
+    color: #e53935;
+}
+.diet-badge{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: #fff;
+    border: 1.5px solid #2e7d32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.diet-badge .diet-dot{
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2e7d32;
+}
+.diet-badge.diet-non-veg{
+    border-color: #c62828;
+}
+.diet-badge.diet-non-veg .diet-dot{
+    background: #c62828;
+}
+.diet-badge.diet-vegan{
+    border-color: #1b5e20;
+}
+.sold-out-pill{
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(20,20,20,0.82);
+    color: #fff;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+.food-item-counter{
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background-color: #fff;
+    box-shadow:0 10px 24px rgba(0,0,0,0.1);
+}
+.food-item-counter img{
+    width: 24px;
+    cursor: pointer;
+}
+.food-item-info{
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.food-item-name-rating{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.food-item-name-rating p{
+    font-size: 17px;
+    font-weight: 600;
+}
+.vendor-name{
+    display:block;
+    font-size:11px;
+    color:var(--brand-color);
+    margin-top:3px;
+}
+.food-item-name-rating img{
+    width: 56px;
+}
+.rating-inline{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    flex-shrink: 0;
+}
+.rating-value{
+    font-weight:700;
+    color:#333;
+    font-size: 13px;
+}
+.rating-count{
+    color:#666;
+    font-size:12px;
+}
+.rating-value.muted{ color:#bbb }
+.food-item-desc{
+    color: #676767;
+    font-size: 12px;
+    line-height: 1.45;
+    flex: 1;
+}
+.food-item-meta-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+}
+.food-item-price{
+    background: linear-gradient(90deg,var(--brand-gradient-start), var(--brand-color));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 18px;
+    font-weight: 700;
+}
+.food-meta-badges{
+    display: flex;
+    gap: 6px;
+}
+.meta-chip{
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: #555;
+    border: 1px solid var(--card-border);
+}
+.food-item-rate{
+    margin-top: 8px;
+}
+.rate-stars{
+    display: flex;
+    gap: 4px;
+}
+.star{
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #ccc;
+    text-shadow: none;
+}
+.star.picked,
+.star:hover,
+.star:focus{
+    color: var(--star-color);
+    outline: none;
+}
+
+@media (max-width:600px){
+    .food-item{ max-width: 100%; border-radius:10px }
+    .food-item-image{ height: 160px }
+    .food-item-info{ padding: 10px }
+    .food-item-name-rating p{ font-size: 16px }
+    .food-item-price{ font-size: 16px }
+    .food-item-counter img{ width: 22px }
+    .food-item-img-container .add{ width: 30px; bottom:10px; right:10px }
+    .food-item-name-rating img{ width: 48px }
+    .food-item-desc{ font-size: 11px }
+}

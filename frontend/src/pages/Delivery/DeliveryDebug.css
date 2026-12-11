@@ -1,0 +1,5 @@
+.delivery-debug{padding:16px}
+.debug-list{list-style:none;padding:0}
+.debug-list li{padding:6px 0;border-bottom:1px dashed #eee}
+.debug-orders{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.debug-order{padding:8px;border:1px solid #eee;border-radius:6px}

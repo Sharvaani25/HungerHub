@@ -1,0 +1,8 @@
+.product-detail{ padding:24px }
+.pd-left .pd-image{ border-radius:10px; overflow:hidden; background:#f7f7f7 }
+.related-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px }
+.related-card img{ width:100%; height:120px; object-fit:cover; border-radius:8px }
+.related-card .rname{ font-weight:600; margin-top:8px }
+.related-card .rprice{ color:#666 }
+.vendor-card{ padding:12px; border-radius:10px; background:linear-gradient(90deg,var(--card-bg), #fff); border:1px solid rgba(0,0,0,0.04); margin-top:12px }
+.muted{ color:#666 }
